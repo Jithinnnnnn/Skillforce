@@ -1,0 +1,286 @@
+/* src/components/Navbar.css */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1rem 0;
+  background-color: transparent;
+  transition: all var(--transition-speed, 0.3s) ease;
+}
+
+/* Scrolled navbar with proper theme support */
+.navbar.scrolled {
+  background-color: var(--surface-color) !important;
+  box-shadow: 0 4px 6px -1px var(--shadow-light);
+  padding: 0.75rem 0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Force dark mode background when data-theme is dark */
+html[data-theme="dark"] .navbar.scrolled,
+[data-theme="dark"] .navbar.scrolled {
+  background-color: rgba(31, 41, 55, 0.95) !important;
+  border-bottom: 1px solid rgba(55, 65, 81, 0.3);
+}
+
+/* Force light mode background when data-theme is light or default */
+html[data-theme="light"] .navbar.scrolled,
+html:not([data-theme]) .navbar.scrolled,
+[data-theme="light"] .navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1px solid rgba(229, 231, 235, 0.3);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  margin-left: 10px;
+  font-family: var(--font-family-headings);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color var(--transition-speed, 0.3s) ease;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-link {
+  font-family: var(--font-family-body);
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: color var(--transition-speed, 0.3s) ease;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-color);
+  transform: scaleX(0);
+  transition: transform 0.25s ease-out;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-primary);
+}
+
+.nav-link.has-dropdown.active::after {
+  transform: scaleX(0);
+}
+
+.nav-link:not(.has-dropdown).active::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Dropdown Styles */
+.nav-item-dropdown {
+  position: relative;
+}
+
+.dropdown-arrow {
+  transition: transform 0.3s ease;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 180px;
+  background-color: var(--surface-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px var(--shadow-light);
+  list-style: none;
+  padding: 0.5rem 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  z-index: 1100;
+  border: 1px solid var(--border-color);
+}
+
+.dropdown-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-link {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.dropdown-link:hover {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+}
+
+.dropdown-link.active {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.theme-toggle-track {
+  margin-top: 30px;
+  background-color: var(--bg-color);
+  width: 50px;
+  height: 26px;
+  border-radius: 13px;
+  padding: 3px;
+  display: flex;
+  border: 1px solid var(--border-color);
+  transition: background-color var(--transition-speed, 0.3s) ease;
+}
+
+.theme-toggle-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform var(--transition-speed, 0.3s) cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: white;
+  font-size: 10px;
+}
+
+[data-theme='dark'] .theme-toggle-thumb {
+  transform: translateX(24px);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1001;
+  transition: color var(--transition-speed, 0.3s) ease;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--surface-color);
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 1000;
+  }
+
+  .nav-menu.open {
+    transform: translateY(0);
+  }
+
+  .nav-link {
+    font-size: 1.5rem;
+  }
+
+  .nav-item-dropdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dropdown-menu {
+    position: static;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    background: none;
+    box-shadow: none;
+    border: none;
+    width: auto;
+    padding: 0;
+    margin-top: 0.5rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out;
+  }
+
+  .dropdown-menu.open {
+    max-height: 200px;
+  }
+
+  .dropdown-link {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    padding: 0.5rem 0;
+  }
+
+  .dropdown-link:hover, 
+  .dropdown-link.active {
+    color: var(--accent-color);
+    background: none;
+  }
+}
+
+/* Debug styles - you can remove these after confirming it works */
+.navbar.scrolled {
+  border: 2px solid rgba(255, 0, 0, 0); /* Temporary - shows when scrolled class is applied */
+}
+
+html[data-theme="dark"] .navbar.scrolled {
+  border: 2px solid rgba(0, 0, 255, 0); /* Temporary - shows when dark theme is detected */
+}
